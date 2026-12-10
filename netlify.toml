@@ -5,6 +5,9 @@
   functions = "netlify/functions"
   publish = "dist/zwift-xp-tracker/browser"
 
+[build.environment]
+  NODE_VERSION = "24"
+
 # Redirect API calls to Netlify Functions
 [[redirects]]
   from = "/api/*"

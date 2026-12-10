@@ -5,32 +5,37 @@
   "scripts": {
     "start": "ng serve",
     "build": "ng build",
-    "test": "ng test",
+    "test": "npm run test:app && npm run test:api",
+    "test:app": "ng test --watch=false",
+    "test:api": "vitest run --config vitest.api.config.mts",
+    "test:watch": "ng test",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist/zwift-xp-tracker/browser"
   },
   "dependencies": {
-    "@angular/animations": "^21.0.0",
-    "@angular/common": "^21.2.20",
-    "@angular/compiler": "^21.2.20",
-    "@angular/core": "^21.2.20",
-    "@angular/forms": "^21.0.0",
-    "@angular/platform-browser": "^21.0.0",
-    "@angular/platform-browser-dynamic": "^21.0.0",
+    "@angular/animations": "21.2.20",
+    "@angular/common": "21.2.20",
+    "@angular/compiler": "21.2.20",
+    "@angular/core": "21.2.20",
+    "@angular/forms": "21.2.20",
+    "@angular/platform-browser": "21.2.20",
+    "@angular/platform-browser-dynamic": "21.2.20",
     "@codingwithspike/zwift-api-wrapper": "^0.0.9",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular/build": "^22.3.1",
-    "@angular/cli": "^22.3.0",
-    "@angular/compiler-cli": "^21.0.0",
+    "@angular/build": "~21.2.0",
+    "@angular/cli": "~21.2.0",
+    "@angular/compiler-cli": "21.2.20",
     "autoprefixer": "^10.4.0",
     "gh-pages": "^6.3.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.0",
-    "typescript": "~5.9.0"
+    "typescript": "~5.9.0",
+    "vitest": "^4.1.12",
+    "jsdom": "^27.4.0"
   },
   "browserslist": {
     "production": [
@@ -43,5 +48,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "engines": {
+    "node": ">=24.15.0 <25"
   }
 }
