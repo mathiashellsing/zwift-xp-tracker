@@ -52,6 +52,9 @@
               ],
               "outputHashing": "all"
             },
+            "testing": {
+              "polyfills": []
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
@@ -73,7 +76,12 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "runner": "vitest",
+            "buildTarget": "zwift-xp-tracker:build:development,testing",
+            "include": ["src/**/*.spec.ts"]
+          }
         }
       }
     }
