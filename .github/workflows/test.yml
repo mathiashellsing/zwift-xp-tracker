@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  code-quality: write
 
 jobs:
   test:
@@ -22,7 +23,7 @@ jobs:
         run: |
           npm run test:app -- --coverage
           npm run test:api -- --coverage
-      - name: Upload coverage reports
+      - name: Upload coverage reports (artifact)
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -31,4 +32,11 @@ jobs:
             coverage/
             coverage/api/
           retention-days: 14
+      - name: Upload coverage to GitHub
+        if: always()
+        uses: actions/upload-code-coverage@v1
+        with:
+          file: coverage/api/cobertura-coverage.xml
+          language: TypeScript
+          label: code-coverage/vitest
       - run: npm run build

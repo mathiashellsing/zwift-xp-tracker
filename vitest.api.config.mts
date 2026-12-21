@@ -8,7 +8,7 @@ export default defineConfig({
     restoreMocks: true,
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'html', 'json-summary', 'lcov'],
+      reporter: ['text', 'html', 'json-summary', 'lcov', 'cobertura'],
       reportsDirectory: './coverage/api',
       include: ['netlify/functions/**/*.js'],
       exclude: ['**/*.test.js', '**/node_modules/**'],
