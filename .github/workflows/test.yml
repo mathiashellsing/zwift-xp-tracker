@@ -22,7 +22,7 @@ jobs:
         run: |
           npm run test:app -- --coverage
           npm run test:api -- --coverage
-      - name: Upload coverage reports
+      - name: Upload coverage reports (artifact)
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -31,4 +31,12 @@ jobs:
             coverage/
             coverage/api/
           retention-days: 14
+      - name: Upload coverage to Codecov
+        if: always()
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage/lcov.info,./coverage/api/lcov.info
+          fail_ci_if_error: false
+          verbose: true
       - run: npm run build
